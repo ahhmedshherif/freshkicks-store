@@ -68,8 +68,9 @@ class _FreshkicksState extends State<Freshkicks> {
     try {
       await OneSignal.consentRequired(true);
       if (!mounted) return;
-      OneSignal.Notifications.addClickListener(onNotification);
       await OneSignal.initialize(pushId);
+      if (!mounted) return;
+      OneSignal.Notifications.addClickListener(onNotification);
       if (pushAllowed) await OneSignal.consentGiven(true);
       if (mounted) setState(() => pushReady = true);
     } on PlatformException {
