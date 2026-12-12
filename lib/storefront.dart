@@ -205,7 +205,8 @@ const guestScript = r'''
     style.id = 'fk-guest';
     style.textContent = 'a[href*="/my-account"], a[href*="wp-login.php"], ' +
       '#login-modal, .woocommerce-form-login-toggle, .woocommerce-form-login, .register-form, ' +
-      '.woocommerce-account-fields .create-account, #customer_login, .ecomus-mobile-navigation-bar { display: none !important; }';
+      '.woocommerce-account-fields .create-account, #customer_login, .ecomus-mobile-navigation-bar, .woocommerce-breadcrumb, .site-breadcrumb, ' +
+      '.elementor-widget-ecomus-product-breadcrumb { display: none !important; }';
     document.documentElement.appendChild(style);
   };
   insert();

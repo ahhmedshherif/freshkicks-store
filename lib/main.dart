@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
 import 'catalog.dart';
+import 'offer_reminders.dart';
 import 'storefront.dart';
 
 const pushId = String.fromEnvironment(
@@ -35,6 +36,11 @@ class _FreshkicksState extends State<Freshkicks> {
   final webKey = GlobalKey<StorefrontState>();
   final location = ValueNotifier<Uri?>(store);
   final saved = <Uri, Product>{};
+  final offers = OfferReminders();
+  bool offersReady = false;
+  bool offersBusy = false;
+
+  bool get offersEnabled => widget.prefs.getBool('dailyOffers') ?? false;
   final titles = ['Store', 'Explore', 'Saved', 'Bag', 'Settings'];
   bool splash = true;
   bool pushBusy = false;
@@ -59,8 +65,52 @@ class _FreshkicksState extends State<Freshkicks> {
         // Ignore entries with an obsolete schema.
       }
     }
+    unawaited(startOfferReminders());
     if (pushId.isNotEmpty) {
       unawaited(startPush());
+    }
+  }
+
+  Future<void> startOfferReminders() async {
+    try {
+      final launchedFromOffers = await offers.initialize(() {
+        if (mounted && offersEnabled) open(offersPage);
+      });
+      if (!mounted) return;
+      if (launchedFromOffers && offersEnabled) open(offersPage);
+      setState(() => offersReady = true);
+    } on PlatformException {
+      // Browsing remains available if local notifications cannot initialize.
+    }
+  }
+
+  Future<void> changeOfferReminders(bool enabled) async {
+    setState(() => offersBusy = true);
+    try {
+      if (enabled) {
+        if (!await offers.requestPermission()) {
+          messenger.currentState?.showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Allow notifications in your device settings to receive reminders.',
+              ),
+            ),
+          );
+          return;
+        }
+        await offers.schedule();
+      } else {
+        await offers.cancel();
+      }
+      await widget.prefs.setBool('dailyOffers', enabled);
+    } on PlatformException {
+      messenger.currentState?.showSnackBar(
+        const SnackBar(
+          content: Text('Could not change offer reminders. Try again.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => offersBusy = false);
     }
   }
 
@@ -187,6 +237,17 @@ class _FreshkicksState extends State<Freshkicks> {
               ),
             ),
             SwitchListTile(
+              secondary: const Icon(Icons.local_offer_outlined),
+              title: const Text('Daily offer reminders'),
+              subtitle: const Text(
+                'Two promotional alerts daily at 1 PM and 8 PM Cairo time',
+              ),
+              value: offersEnabled,
+              onChanged: !offersReady || offersBusy
+                  ? null
+                  : changeOfferReminders,
+            ),
+            SwitchListTile(
               secondary: const Icon(Icons.notifications_outlined),
               title: const Text('Push notifications'),
               subtitle: Text(
@@ -282,19 +343,12 @@ class _FreshkicksState extends State<Freshkicks> {
             if (!didPop && !splash) unawaited(back());
           },
           child: Scaffold(
-            appBar: splash
-                ? null
-                : AppBar(
-                    leading:
-                        tab != 0 ||
-                            current.path.isNotEmpty && current.path != '/'
-                        ? BackButton(onPressed: back)
-                        : null,
-                    title: Text(tab == 0 ? 'Freshkicks Store' : titles[tab]),
-                  ),
             body: Stack(
               children: [
                 Positioned.fill(
+                  top: MediaQuery.paddingOf(context).top,
+                  left: MediaQuery.paddingOf(context).left,
+                  right: MediaQuery.paddingOf(context).right,
                   bottom: browsing && !keyboard
                       ? 82 + MediaQuery.paddingOf(context).bottom
                       : 0,
@@ -325,6 +379,19 @@ class _FreshkicksState extends State<Freshkicks> {
                     ],
                   ),
                 ),
+                if (!keyboard &&
+                    browsing &&
+                    (tab == 3 ||
+                        current.path.isNotEmpty && current.path != '/'))
+                  PositionedDirectional(
+                    start: 16,
+                    bottom: 88 + MediaQuery.paddingOf(context).bottom,
+                    child: IconButton.filledTonal(
+                      tooltip: 'Back',
+                      onPressed: back,
+                      icon: const BackButtonIcon(),
+                    ),
+                  ),
                 if (!keyboard)
                   Positioned(
                     left: 12,
