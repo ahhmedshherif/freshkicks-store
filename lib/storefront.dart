@@ -10,11 +10,13 @@ class Storefront extends StatefulWidget {
   const Storefront({
     required this.location,
     required this.onLocation,
+    required this.topInset,
     super.key,
   });
 
   final ValueNotifier<Uri?> location;
   final ValueChanged<Uri> onLocation;
+  final double topInset;
 
   @override
   State<Storefront> createState() => StorefrontState();
@@ -54,6 +56,21 @@ class StorefrontState extends State<Storefront> {
     super.initState();
     widget.location.addListener(navigate);
   }
+
+  @override
+  void didUpdateWidget(covariant Storefront oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.topInset != widget.topInset) updateHeaderInset();
+  }
+
+  void updateHeaderInset() {
+    controller?.evaluateJavascript(source: headerInsetScript);
+  }
+
+  String get headerInsetScript =>
+      'if (["freshkicks-eg.com", "www.freshkicks-eg.com"].includes(location.hostname)) {'
+      'document.documentElement?.style.setProperty("--fk-header-inset", "${widget.topInset}px");'
+      '}';
 
   @override
   void dispose() {
@@ -110,7 +127,7 @@ class StorefrontState extends State<Storefront> {
               UserScript(
                 injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
                 forMainFrameOnly: true,
-                source: guestScript,
+                source: "$headerInsetScript\n$guestScript",
               ),
             ]),
             onWebViewCreated: (value) => controller = value,
@@ -146,7 +163,10 @@ class StorefrontState extends State<Storefront> {
                 view.loadUrl(urlRequest: URLRequest(url: WebUri.uri(store)));
               }
             },
-            onLoadStop: (_, url) => reportLocation(url),
+            onLoadStop: (_, url) {
+              reportLocation(url);
+              if (url != null && isStore(url)) updateHeaderInset();
+            },
             onUpdateVisitedHistory: (_, url, _) => reportLocation(url),
             onProgressChanged: (_, value) => setState(() => progress = value),
             onReceivedError: (_, request, _) {
@@ -207,13 +227,30 @@ const guestScript = r'''
       '#login-modal, .woocommerce-form-login-toggle, .woocommerce-form-login, .register-form, ' +
       '.woocommerce-account-fields .create-account, #customer_login, .ecomus-mobile-navigation-bar, .woocommerce-breadcrumb, .site-breadcrumb, ' +
       '.elementor-widget-ecomus-product-breadcrumb { display: none !important; }' +
-      '#topbar.topbar { background: #000 !important; backdrop-filter: none !important; }' +
-      '#site-header .header-mobile-main, #site-header .header-main { ' +
-      'background: #fff !important; backdrop-filter: none !important; }';
+      '.fk-inset-header { padding-top: var(--fk-header-inset, 0px) !important; }';
     document.documentElement.appendChild(style);
   };
   insert();
-  document.addEventListener('DOMContentLoaded', insert);
+  let insetHeader;
+  const fitHeader = () => {
+    const bar = document.getElementById('topbar');
+    const header = bar && getComputedStyle(bar).display !== 'none'
+      ? bar : document.getElementById('site-header');
+    if (!header || header === insetHeader) return;
+    insetHeader?.classList.remove('fk-inset-header');
+    header.classList.add('fk-inset-header');
+    insetHeader = header;
+  };
+  const ready = () => {
+    insert();
+    fitHeader();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ready);
+  } else {
+    ready();
+  }
+  addEventListener('resize', fitHeader);
   document.addEventListener('click', (event) => {
     const anchor = event.target.closest?.('a[href]');
     if (!anchor) return;

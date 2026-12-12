@@ -350,16 +350,8 @@ class _FreshkicksState extends State<Freshkicks> {
             backgroundColor: browsing ? null : nativeBackground,
             body: Stack(
               children: [
-                if (topInset > 0 && browsing)
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: topInset,
-                    child: const ColoredBox(color: Colors.black),
-                  ),
                 Positioned.fill(
-                  top: topInset,
+                  top: browsing ? 0 : topInset,
                   left: MediaQuery.paddingOf(context).left,
                   right: MediaQuery.paddingOf(context).right,
                   bottom: browsing && !keyboard
@@ -375,6 +367,7 @@ class _FreshkicksState extends State<Freshkicks> {
                       Storefront(
                         key: webKey,
                         location: location,
+                        topInset: topInset,
                         onLocation: (url) {
                           if (current != url && mounted) {
                             setState(() => current = url);
