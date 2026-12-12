@@ -379,19 +379,6 @@ class _FreshkicksState extends State<Freshkicks> {
                     ],
                   ),
                 ),
-                if (!keyboard &&
-                    browsing &&
-                    (tab == 3 ||
-                        current.path.isNotEmpty && current.path != '/'))
-                  PositionedDirectional(
-                    start: 16,
-                    bottom: 88 + MediaQuery.paddingOf(context).bottom,
-                    child: IconButton.filledTonal(
-                      tooltip: 'Back',
-                      onPressed: back,
-                      icon: const BackButtonIcon(),
-                    ),
-                  ),
                 if (!keyboard)
                   Positioned(
                     left: 12,
@@ -399,10 +386,35 @@ class _FreshkicksState extends State<Freshkicks> {
                     bottom: 8,
                     child: SafeArea(
                       top: false,
-                      child: GlassBar(
-                        index: tab,
-                        labels: titles,
-                        onSelect: selectTab,
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 580),
+                          child: Row(
+                            children: [
+                              if (browsing &&
+                                  (tab == 3 ||
+                                      current.path.isNotEmpty &&
+                                          current.path != '/'))
+                                Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    end: 6,
+                                  ),
+                                  child: IconButton.filledTonal(
+                                    tooltip: 'Back',
+                                    onPressed: back,
+                                    icon: const BackButtonIcon(),
+                                  ),
+                                ),
+                              Expanded(
+                                child: GlassBar(
+                                  index: tab,
+                                  labels: titles,
+                                  onSelect: selectTab,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
