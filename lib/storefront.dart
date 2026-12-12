@@ -119,6 +119,7 @@ class StorefrontState extends State<Storefront> {
     final initial = widget.location.value ?? store;
     return Stack(
       children: [
+        const Positioned.fill(child: ColoredBox(color: Colors.white)),
         Positioned.fill(
           child: InAppWebView(
             initialUrlRequest: URLRequest(url: WebUri.uri(initial)),
