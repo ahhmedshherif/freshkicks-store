@@ -227,7 +227,7 @@ const guestScript = r'''
       '#login-modal, .woocommerce-form-login-toggle, .woocommerce-form-login, .register-form, ' +
       '.woocommerce-account-fields .create-account, #customer_login, .ecomus-mobile-navigation-bar, .woocommerce-breadcrumb, .site-breadcrumb, ' +
       '.elementor-widget-ecomus-product-breadcrumb { display: none !important; }' +
-      '.fk-inset-header { padding-top: var(--fk-header-inset, 0px) !important; }';
+      '.fk-inset-header { box-sizing: content-box !important; padding-top: var(--fk-header-inset, 0px) !important; }';
     document.documentElement.appendChild(style);
   };
   insert();
