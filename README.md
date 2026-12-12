@@ -20,13 +20,13 @@ In OneSignal, connect Firebase Cloud Messaging v1 for Android and Apple Push Not
 
 ## Draft store listing
 
-**Subtitle**  
+**Subtitle**
 Sneakers, styles and new drops
 
-**Description**  
+**Description**
 Shop Freshkicks for sneakers and footwear. Search the catalog, save products for later, and shop as a guest. Turn on push notifications in Settings for product drops and store updates. Find Freshkicks customer support and the privacy policy in Settings.
 
-**Review notes**  
+**Review notes**
 Freshkicks Store sells physical footwear. Explore searches the store catalog through WooCommerce. Open a product, choose an available variant on the product page, and add it to your bag. The Bag tab opens the WooCommerce cart and checkout. Shopping takes place as a guest. Saved stores products locally on the device. Settings includes appearance, optional notifications, the privacy policy, and support. Notifications can link to the store. Enable notifications only if testing push.
 
 ## Release verification

@@ -1,4 +1,23 @@
 workflows:
+  ios-simulator:
+    name: Freshkicks Store · iOS simulator QA
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.41.4
+      xcode: latest
+    scripts:
+      - name: Verify and build iOS simulator app
+        script: |
+          set -eu
+          export ONESIGNAL_DISABLE_LOCATION=1
+          flutter pub get --enforce-lockfile
+          flutter analyze
+          flutter test
+          flutter build ios --simulator --debug
+          ditto -c -k --keepParent build/ios/iphonesimulator/Runner.app Freshkicks-iOS-Simulator.zip
+    artifacts:
+      - Freshkicks-iOS-Simulator.zip
+      - /tmp/xcodebuild_logs/*.log
   android-release:
     name: Freshkicks Store · signed Android bundle
     instance_type: mac_mini_m2
