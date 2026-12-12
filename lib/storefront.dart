@@ -206,7 +206,10 @@ const guestScript = r'''
     style.textContent = 'a[href*="/my-account"], a[href*="wp-login.php"], ' +
       '#login-modal, .woocommerce-form-login-toggle, .woocommerce-form-login, .register-form, ' +
       '.woocommerce-account-fields .create-account, #customer_login, .ecomus-mobile-navigation-bar, .woocommerce-breadcrumb, .site-breadcrumb, ' +
-      '.elementor-widget-ecomus-product-breadcrumb { display: none !important; }';
+      '.elementor-widget-ecomus-product-breadcrumb { display: none !important; }' +
+      '#topbar.topbar { background: #000 !important; backdrop-filter: none !important; }' +
+      '#site-header .header-mobile-main, #site-header .header-main { ' +
+      'background: #fff !important; backdrop-filter: none !important; }';
     document.documentElement.appendChild(style);
   };
   insert();

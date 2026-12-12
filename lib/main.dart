@@ -336,6 +336,10 @@ class _FreshkicksState extends State<Freshkicks> {
     home: Builder(
       builder: (context) {
         final browsing = tab == 0 || tab == 3;
+        final topInset = MediaQuery.paddingOf(context).top;
+        final nativeBackground = Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xff141414)
+            : Colors.white;
         final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
         return PopScope(
           canPop: false,
@@ -343,10 +347,19 @@ class _FreshkicksState extends State<Freshkicks> {
             if (!didPop && !splash) unawaited(back());
           },
           child: Scaffold(
+            backgroundColor: browsing ? null : nativeBackground,
             body: Stack(
               children: [
+                if (topInset > 0 && browsing)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: topInset,
+                    child: const ColoredBox(color: Colors.black),
+                  ),
                 Positioned.fill(
-                  top: MediaQuery.paddingOf(context).top,
+                  top: topInset,
                   left: MediaQuery.paddingOf(context).left,
                   right: MediaQuery.paddingOf(context).right,
                   bottom: browsing && !keyboard
