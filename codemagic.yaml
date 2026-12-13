@@ -63,12 +63,10 @@ workflows:
     name: Freshkicks Store Â· signed iOS archive
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: freshkicks_app_store
+      app_store_connect: TKTS Apple Portal
     environment:
       flutter: 3.41.4
       xcode: latest
-      groups:
-        - freshkicks_push
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.freshkickseg.store
@@ -76,13 +74,17 @@ workflows:
       - name: Verify and build iOS
         script: |
           set -eu
-          : "${ONESIGNAL_APP_ID:?Set the Freshkicks OneSignal App ID}"
           export ONESIGNAL_DISABLE_LOCATION=1
           flutter pub get --enforce-lockfile
           flutter analyze
           flutter test
           xcode-project use-profiles
-          flutter build ipa --release --build-number="$PROJECT_BUILD_NUMBER" --export-options-plist="$HOME/export_options.plist" --dart-define="ONESIGNAL_APP_ID=$ONESIGNAL_APP_ID"
+          flutter build ipa --release --build-number="$PROJECT_BUILD_NUMBER" --export-options-plist="$HOME/export_options.plist"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
