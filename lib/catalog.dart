@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 
 final store = Uri.https('freshkicks-eg.com');
 final cart = store.resolve('/shop-cart/');
-final privacy = store.resolve('/privacy-policy-2/');
+final privacy = store.resolve('/freshkicks-store-app-privacy-policy/');
+final terms = store.resolve('/terms-conditions/');
 
 bool isStore(Uri url) =>
     url.scheme == 'https' &&

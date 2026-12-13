@@ -289,6 +289,12 @@ class _FreshkicksState extends State<Freshkicks> {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => open(privacy),
             ),
+            ListTile(
+              leading: const Icon(Icons.description_outlined),
+              title: const Text('Terms and conditions'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => open(terms),
+            ),
             const ListTile(
               title: Text('Customer support'),
               subtitle: Text('Ask about orders, delivery and returns.'),

@@ -26,13 +26,14 @@ sys.exit("No matching simulator: " + sys.argv[1])
   xcrun simctl ui "$udid" appearance light
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch "$udid" "$bundle"
-  local result=0
-  MAESTRO_CLI_NO_ANALYTICS=1 maestro --device "$udid" test --test-output-dir "$output" tool/store-media/ios-flow.yaml || result=$?
+  # The debug capture build opens the real Settings screen. Allow the launch
+  # video and Flutter's first frame to finish before taking the screenshot.
+  sleep 35
+  xcrun simctl io "$udid" screenshot "$output/06-settings.png"
   xcrun simctl shutdown "$udid"
-  return "$result"
 }
 
 result=0
-capture iphone 'iPhone (1[4-8] Pro Max|1[56] Plus|Air)$' || result=1
+capture iphone 'iPhone (1[4-8] Pro)$' || result=1
 capture ipad 'iPad (Pro|Air).*13-inch' || result=1
 exit "$result"
