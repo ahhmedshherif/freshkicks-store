@@ -22,7 +22,7 @@ sys.exit("No matching simulator: " + sys.argv[1])
   mkdir -p "$output"
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" -b
-  xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState unplugged --batteryLevel 100
+  xcrun simctl status_bar "$udid" override --time "9:41" || true
   xcrun simctl ui "$udid" appearance light
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch "$udid" "$bundle"
