@@ -26,9 +26,9 @@ sys.exit("No matching simulator: " + sys.argv[1])
   xcrun simctl ui "$udid" appearance light
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch "$udid" "$bundle"
-  sleep 28
-  xcrun simctl io "$udid" screenshot "$output/01-store.png"
-  sips -g pixelWidth -g pixelHeight "$output/01-store.png"
+  sleep 14
+  xcrun simctl io "$udid" screenshot "$output/01-settings.png"
+  sips -g pixelWidth -g pixelHeight "$output/01-settings.png"
   xcrun simctl shutdown "$udid"
 }
 

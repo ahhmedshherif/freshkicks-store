@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
@@ -44,7 +45,9 @@ class _FreshkicksState extends State<Freshkicks> {
   final titles = ['Store', 'Explore', 'Saved', 'Bag', 'Settings'];
   bool splash = true;
   bool pushBusy = false;
-  int tab = 0;
+  int tab = kDebugMode && const bool.fromEnvironment('CAPTURE_SETTINGS')
+      ? 4
+      : 0;
   Uri current = store;
   ThemeMode theme = ThemeMode.system;
 
