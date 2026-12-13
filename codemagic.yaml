@@ -1,6 +1,6 @@
 workflows:
   ios-screenshots:
-    name: Freshkicks Store · iPhone and iPad screenshots
+    name: Freshkicks Store Â· iPhone and iPad screenshots
     instance_type: mac_mini_m2
     environment:
       flutter: 3.41.4
@@ -12,13 +12,14 @@ workflows:
           export ONESIGNAL_DISABLE_LOCATION=1
           flutter pub get --enforce-lockfile
           flutter build ios --simulator --debug --dart-define=CAPTURE_SETTINGS=true
+          command -v maestro >/dev/null || brew install mobile-dev-inc/tap/maestro
           bash tool/store-media/capture-ios.sh
     artifacts:
       - build/store-media/ios/**/*.png
       - /tmp/xcodebuild_logs/*.log
 
   ios-simulator:
-    name: Freshkicks Store · iOS simulator QA
+    name: Freshkicks Store Â· iOS simulator QA
     instance_type: mac_mini_m2
     environment:
       flutter: 3.41.4
@@ -37,7 +38,7 @@ workflows:
       - Freshkicks-iOS-Simulator.zip
       - /tmp/xcodebuild_logs/*.log
   android-release:
-    name: Freshkicks Store · signed Android bundle
+    name: Freshkicks Store Â· signed Android bundle
     instance_type: mac_mini_m2
     environment:
       flutter: 3.41.4
@@ -59,7 +60,7 @@ workflows:
     artifacts:
       - build/app/outputs/bundle/release/*.aab
   ios-release:
-    name: Freshkicks Store · signed iOS archive
+    name: Freshkicks Store Â· signed iOS archive
     instance_type: mac_mini_m2
     integrations:
       app_store_connect: freshkicks_app_store

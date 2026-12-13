@@ -26,11 +26,13 @@ sys.exit("No matching simulator: " + sys.argv[1])
   xcrun simctl ui "$udid" appearance light
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch "$udid" "$bundle"
-  sleep 14
-  xcrun simctl io "$udid" screenshot "$output/01-settings.png"
-  sips -g pixelWidth -g pixelHeight "$output/01-settings.png"
+  local result=0
+  maestro --device "$udid" test -e "OUTPUT=$output" tool/store-media/ios-flow.yaml || result=$?
   xcrun simctl shutdown "$udid"
+  return "$result"
 }
 
-capture iphone 'iPhone (1[4-8] Pro Max|1[56] Plus|Air)$'
-capture ipad 'iPad (Pro|Air).*13-inch'
+result=0
+capture iphone 'iPhone (1[4-8] Pro Max|1[56] Plus|Air)$' || result=1
+capture ipad 'iPad (Pro|Air).*13-inch' || result=1
+exit "$result"
