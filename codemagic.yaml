@@ -1,4 +1,22 @@
 workflows:
+  ios-screenshots:
+    name: Freshkicks Store · iPhone and iPad screenshots
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.41.4
+      xcode: latest
+    scripts:
+      - name: Build and capture the iOS app
+        script: |
+          set -eu
+          export ONESIGNAL_DISABLE_LOCATION=1
+          flutter pub get --enforce-lockfile
+          flutter build ios --simulator --debug
+          bash tool/store-media/capture-ios.sh
+    artifacts:
+      - build/store-media/ios/**/*.png
+      - /tmp/xcodebuild_logs/*.log
+
   ios-simulator:
     name: Freshkicks Store · iOS simulator QA
     instance_type: mac_mini_m2
