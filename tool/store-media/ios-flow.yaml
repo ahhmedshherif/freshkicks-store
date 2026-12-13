@@ -6,12 +6,12 @@ appId: com.freshkickseg.store
     timeout: 45000
 - tapOn: "Settings"
 - assertVisible: ".*Daily offer reminders.*"
-- takeScreenshot: ${OUTPUT}/06-settings
+- takeScreenshot: 06-settings
 - tapOn: "Explore"
 - extendedWaitUntil:
     visible: ".*EGP.*"
     timeout: 60000
-- takeScreenshot: ${OUTPUT}/02-explore
+- takeScreenshot: 02-explore
 - tapOn:
     text: "Save product"
     index: 0
@@ -19,21 +19,21 @@ appId: com.freshkickseg.store
 - extendedWaitUntil:
     visible: ".*EGP.*"
     timeout: 15000
-- takeScreenshot: ${OUTPUT}/03-saved
+- takeScreenshot: 03-saved
 - tapOn:
     text: ".*EGP.*"
     index: 0
 - extendedWaitUntil:
     visible: ".*(Add to cart|Add to Cart|Select options).*"
     timeout: 60000
-- takeScreenshot: ${OUTPUT}/04-product
+- takeScreenshot: 04-product
 - tapOn: "Bag"
 - extendedWaitUntil:
     visible: ".*(Cart|Your cart is empty).*"
     timeout: 60000
-- takeScreenshot: ${OUTPUT}/05-bag
+- takeScreenshot: 05-bag
 - tapOn: "Store"
 - extendedWaitUntil:
     visible: ".*(SHOP THE DROP|View All|Shop Now|UGG).*"
     timeout: 60000
-- takeScreenshot: ${OUTPUT}/01-store
+- takeScreenshot: 01-store

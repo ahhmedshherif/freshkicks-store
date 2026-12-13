@@ -27,7 +27,7 @@ sys.exit("No matching simulator: " + sys.argv[1])
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch "$udid" "$bundle"
   local result=0
-  maestro --device "$udid" test -e "OUTPUT=$output" tool/store-media/ios-flow.yaml || result=$?
+  MAESTRO_CLI_NO_ANALYTICS=1 maestro --device "$udid" test --test-output-dir "$output" tool/store-media/ios-flow.yaml || result=$?
   xcrun simctl shutdown "$udid"
   return "$result"
 }
